@@ -183,9 +183,9 @@ browser.tabs.onActivated.addListener(async activeInfo => {
       (!configs.stickyPreviouslyActiveTabExceptPinned ||
        !newActiveTab?.pinned)) {
     callTSTAPI({
-      type:   'remove-tab-state',
-      tabs:   [activeInfo.tabId, lastTabIds.shift()],
-      states: ['previously-active'],
+      type:  'remove-tab-state',
+      tabs:  [activeInfo.tabId, lastTabIds.shift()],
+      state: ['previously-active'],
     });
   }
   mPreviouslyActiveTabs.set(activeInfo.windowId, lastTabIds);
@@ -193,9 +193,9 @@ browser.tabs.onActivated.addListener(async activeInfo => {
     return;
   lastTabIds.push(activeInfo.previousTabId);
   callTSTAPI({
-    type:   'add-tab-state',
-    tabs:   [activeInfo.previousTabId],
-    states: ['previously-active'],
+    type:  'add-tab-state',
+    tabs:  [activeInfo.previousTabId],
+    state: ['previously-active'],
   });
   browser.sessions.setWindowValue(activeInfo.windowId, 'previously-active-tabs', lastTabIds);
 });
