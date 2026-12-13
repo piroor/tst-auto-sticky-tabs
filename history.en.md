@@ -1,6 +1,8 @@
 # History
 
  - master/HEAD
+ - 1.1.1 (2026.12.13)
+   * Fix incompatibility with TST 4.5.0 and later.
  - 1.1.0 (2024.9.11)
    * Make previously active tab sticky automatically by default.
    * Don't clear "previously active" state of tabs while pinned tabs are activated.
